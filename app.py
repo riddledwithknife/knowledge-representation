@@ -1,5 +1,3 @@
-"""Локальная учебная база знаний. Запуск — python -m streamlit run app.py."""
-
 import itertools
 import json
 import os

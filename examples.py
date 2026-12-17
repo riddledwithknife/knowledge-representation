@@ -1,5 +1,3 @@
-"""Воспроизвести демонстрационные трассы без обращения к рабочим снимкам."""
-
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory

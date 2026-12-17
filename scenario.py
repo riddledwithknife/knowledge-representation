@@ -1,5 +1,3 @@
-"""Один текущий запуск. Переход читается заново перед каждым шагом."""
-
 import json
 from datetime import date
 from decimal import Decimal

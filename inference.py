@@ -1,5 +1,3 @@
-"""Ограниченные продукции. P и A состоят из троек, FILTER и отрицательной подцели."""
-
 import re
 from collections import defaultdict
 from functools import lru_cache

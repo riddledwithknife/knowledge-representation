@@ -1,5 +1,3 @@
-"""Именованные графы, наследование, процедуры и запись проверенных снимков."""
-
 import json
 import re
 from datetime import date, datetime

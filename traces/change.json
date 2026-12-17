@@ -1,0 +1,41 @@
+{
+  "когда": "2026-12-17T16:02:02",
+  "действие": "Вероятность звонка 0,15",
+  "шаги": {
+    "1 · Проверка": [
+      "Словарь и SHACL пройдены"
+    ],
+    "2 · Сеть": [],
+    "3 · Фреймы и наследование": [
+      "− frames · V1Call author Учебный пример",
+      "− frames · V1Call p 0.30",
+      "+ frames · V1Call author Специалист",
+      "+ frames · V1Call p 0.15",
+      "− V1Call effect 2800.000",
+      "+ V1Call effect 1300.000"
+    ],
+    "4 · Демоны": [
+      "IF-ADDED V1Call.p → сброс effect, пересчёт вывода",
+      "IF-NEEDED V1Call.effect → 1300.000"
+    ],
+    "5 · Продукции и вывод": [
+      "− D01 route Voice · R21",
+      "− D01 winner V1Call · R20",
+      "− V1Call best true · R18",
+      "− V1Sms beaten true · R15",
+      "+ D01 route Message · R21",
+      "+ D01 winner V1Sms · R20",
+      "+ V1Call beaten true · R15",
+      "+ V1Sms best true · R18"
+    ],
+    "6 · Сценарий": [
+      "− 5. Сравнение → 6в. Звонок · R21 · route = Voice",
+      "+ 5. Сравнение → 6б. SMS · R21 · route = Message"
+    ],
+    "7 · Сохранение": [
+      "Снимок и журнал № 6 · Вероятность звонка 0,15"
+    ]
+  },
+  "подсветка": [],
+  "связи": []
+}

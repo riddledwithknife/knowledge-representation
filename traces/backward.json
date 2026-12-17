@@ -1,0 +1,349 @@
+{
+  "цель": "D01 winner V1Call",
+  "подцели": [
+    "Цель D01 winner V1Call",
+    "  R20 · D01.winner ← ?v :best true И ?v :debt D01",
+    "    R18 · V1Call.best ← V1Call :gain true И нет V1Call :beaten true",
+    "      R14 · V1Call.gain ← V1Call :candidate true И V1Call :debt ?d И ?d :anchor ?w И V1Call :effect ?e И ?w :effect ?a",
+    "        R13 · V1Call.candidate ← V1Call :allowed true И V1Call :strategy ?s И ?s :baseline false И V1Call :debt ?d И ?d :valid true",
+    "          R07 · V1Call.allowed ← V1Call :known true И V1Call :open true И V1Call :within true",
+    "            R01 · V1Call.known ← V1Call :debt ?d И V1Call :effect ?e",
+    "            R03 · V1Call.open ← V1Call :debt ?d И V1Call :available true",
+    "            R05 · V1Call.within ← V1Call :debt ?d И V1Call :cost ?c И ?d :budget ?b",
+    "          R12 · D01.valid ← D01 :anchor ?w И нет D01 :review true",
+    "            R09 · D01.anchor ← ?v :base true И ?v :debt D01",
+    "              R08 · V1Call.base ← V1Call :allowed true И V1Call :strategy ?s И ?s :baseline true",
+    "              R08 · V1Sms.base ← V1Sms :allowed true И V1Sms :strategy ?s И ?s :baseline true",
+    "                R07 · V1Sms.allowed ← V1Sms :known true И V1Sms :open true И V1Sms :within true",
+    "                  R01 · V1Sms.known ← V1Sms :debt ?d И V1Sms :effect ?e",
+    "                  R03 · V1Sms.open ← V1Sms :debt ?d И V1Sms :available true",
+    "                  R05 · V1Sms.within ← V1Sms :debt ?d И V1Sms :cost ?c И ?d :budget ?b",
+    "              R08 · V1Wait.base ← V1Wait :allowed true И V1Wait :strategy ?s И ?s :baseline true",
+    "                R07 · V1Wait.allowed ← V1Wait :known true И V1Wait :open true И V1Wait :within true",
+    "                  R01 · V1Wait.known ← V1Wait :debt ?d И V1Wait :effect ?e",
+    "                  R03 · V1Wait.open ← V1Wait :debt ?d И V1Wait :available true",
+    "                  R05 · V1Wait.within ← V1Wait :debt ?d И V1Wait :cost ?c И ?d :budget ?b",
+    "            R11 · D01.review ← D01 :balance ?b И D01 :missing true",
+    "              R02 · D01.missing ← ?v :debt D01 И нет ?v :known true",
+    "            R10 · D01.review ← D01 :balance ?b И нет D01 :anchor ?w",
+    "      R15 · V1Call.beaten ← V1Call :gain true И V1Call :debt ?d И ?u :debt ?d И ?u :gain true И V1Call :effect ?e И ?u :effect ?f",
+    "        R14 · V1Sms.gain ← V1Sms :candidate true И V1Sms :debt ?d И ?d :anchor ?w И V1Sms :effect ?e И ?w :effect ?a",
+    "          R13 · V1Sms.candidate ← V1Sms :allowed true И V1Sms :strategy ?s И ?s :baseline false И V1Sms :debt ?d И ?d :valid true",
+    "        R14 · V1Wait.gain ← V1Wait :candidate true И V1Wait :debt ?d И ?d :anchor ?w И V1Wait :effect ?e И ?w :effect ?a",
+    "          R13 · V1Wait.candidate ← V1Wait :allowed true И V1Wait :strategy ?s И ?s :baseline false И V1Wait :debt ?d И ?d :valid true",
+    "      R16 · V1Call.beaten ← V1Call :gain true И V1Call :debt ?d И ?u :debt ?d И ?u :gain true И V1Call :effect ?e И ?u :effect ?f И V1Call :cost ?c И ?u :cost ?k",
+    "      R17 · V1Call.beaten ← V1Call :gain true И V1Call :debt ?d И ?u :debt ?d И ?u :gain true И V1Call :effect ?e И ?u :effect ?f И V1Call :cost ?c И ?u :cost ?k",
+    "    R18 · V1Sms.best ← V1Sms :gain true И нет V1Sms :beaten true",
+    "      R15 · V1Sms.beaten ← V1Sms :gain true И V1Sms :debt ?d И ?u :debt ?d И ?u :gain true И V1Sms :effect ?e И ?u :effect ?f",
+    "    R18 · V1Wait.best ← V1Wait :gain true И нет V1Wait :beaten true",
+    "      R15 · V1Wait.beaten ← V1Wait :gain true И V1Wait :debt ?d И ?u :debt ?d И ?u :gain true И V1Wait :effect ?e И ?u :effect ?f",
+    "      R16 · V1Wait.beaten ← V1Wait :gain true И V1Wait :debt ?d И ?u :debt ?d И ?u :gain true И V1Wait :effect ?e И ?u :effect ?f И V1Wait :cost ?c И ?u :cost ?k",
+    "      R17 · V1Wait.beaten ← V1Wait :gain true И V1Wait :debt ?d И ?u :debt ?d И ?u :gain true И V1Wait :effect ?e И ?u :effect ?f И V1Wait :cost ?c И ?u :cost ?k",
+    "Получено D01.winner = V1Call"
+  ],
+  "проверка": [
+    {
+      "подцель": "V1Call.known",
+      "правило": "R01",
+      "факт": "V1Call known true",
+      "основания": [
+        "V1Call debt D01",
+        "V1Call effect 2800.000"
+      ]
+    },
+    {
+      "подцель": "V1Call.open",
+      "правило": "R03",
+      "факт": "V1Call open true",
+      "основания": [
+        "V1Call debt D01",
+        "V1Call available true"
+      ]
+    },
+    {
+      "подцель": "V1Call.within",
+      "правило": "R05",
+      "факт": "V1Call within true",
+      "основания": [
+        "V1Call debt D01",
+        "V1Call cost 200.0",
+        "D01 budget 500.0",
+        "FILTER (200.0 <= 500.0)"
+      ]
+    },
+    {
+      "подцель": "V1Call.allowed",
+      "правило": "R07",
+      "факт": "V1Call allowed true",
+      "основания": [
+        "V1Call known true",
+        "V1Call open true",
+        "V1Call within true"
+      ]
+    },
+    {
+      "подцель": "V1Call.base",
+      "правило": "R08",
+      "пропуск": "Не найдено Call :baseline true"
+    },
+    {
+      "подцель": "V1Sms.known",
+      "правило": "R01",
+      "факт": "V1Sms known true",
+      "основания": [
+        "V1Sms debt D01",
+        "V1Sms effect 1995.000"
+      ]
+    },
+    {
+      "подцель": "V1Sms.open",
+      "правило": "R03",
+      "факт": "V1Sms open true",
+      "основания": [
+        "V1Sms debt D01",
+        "V1Sms available true"
+      ]
+    },
+    {
+      "подцель": "V1Sms.within",
+      "правило": "R05",
+      "факт": "V1Sms within true",
+      "основания": [
+        "V1Sms debt D01",
+        "V1Sms cost 5.0",
+        "D01 budget 500.0",
+        "FILTER (5.0 <= 500.0)"
+      ]
+    },
+    {
+      "подцель": "V1Sms.allowed",
+      "правило": "R07",
+      "факт": "V1Sms allowed true",
+      "основания": [
+        "V1Sms known true",
+        "V1Sms open true",
+        "V1Sms within true"
+      ]
+    },
+    {
+      "подцель": "V1Sms.base",
+      "правило": "R08",
+      "пропуск": "Не найдено Sms :baseline true"
+    },
+    {
+      "подцель": "V1Wait.known",
+      "правило": "R01",
+      "факт": "V1Wait known true",
+      "основания": [
+        "V1Wait debt D01",
+        "V1Wait effect 1000.000"
+      ]
+    },
+    {
+      "подцель": "V1Wait.open",
+      "правило": "R03",
+      "факт": "V1Wait open true",
+      "основания": [
+        "V1Wait debt D01",
+        "V1Wait available true"
+      ]
+    },
+    {
+      "подцель": "V1Wait.within",
+      "правило": "R05",
+      "факт": "V1Wait within true",
+      "основания": [
+        "V1Wait debt D01",
+        "V1Wait cost 0.0",
+        "D01 budget 500.0",
+        "FILTER (0.0 <= 500.0)"
+      ]
+    },
+    {
+      "подцель": "V1Wait.allowed",
+      "правило": "R07",
+      "факт": "V1Wait allowed true",
+      "основания": [
+        "V1Wait known true",
+        "V1Wait open true",
+        "V1Wait within true"
+      ]
+    },
+    {
+      "подцель": "V1Wait.base",
+      "правило": "R08",
+      "факт": "V1Wait base true",
+      "основания": [
+        "V1Wait allowed true",
+        "V1Wait strategy Wait",
+        "Wait baseline true"
+      ]
+    },
+    {
+      "подцель": "D01.anchor",
+      "правило": "R09",
+      "факт": "D01 anchor V1Wait",
+      "основания": [
+        "V1Wait base true",
+        "V1Wait debt D01"
+      ]
+    },
+    {
+      "подцель": "D01.missing",
+      "правило": "R02",
+      "пропуск": "Найден запрещённый факт V1Call :known true"
+    },
+    {
+      "подцель": "D01.review",
+      "правило": "R11",
+      "пропуск": "Не найдено D01 :missing true"
+    },
+    {
+      "подцель": "D01.review",
+      "правило": "R10",
+      "пропуск": "Найден запрещённый факт D01 :anchor ?w"
+    },
+    {
+      "подцель": "D01.valid",
+      "правило": "R12",
+      "факт": "D01 valid true",
+      "основания": [
+        "D01 anchor V1Wait",
+        "нет D01 :review true"
+      ]
+    },
+    {
+      "подцель": "V1Call.candidate",
+      "правило": "R13",
+      "факт": "V1Call candidate true",
+      "основания": [
+        "V1Call allowed true",
+        "V1Call strategy Call",
+        "Call baseline false",
+        "V1Call debt D01",
+        "D01 valid true"
+      ]
+    },
+    {
+      "подцель": "V1Call.gain",
+      "правило": "R14",
+      "факт": "V1Call gain true",
+      "основания": [
+        "V1Call candidate true",
+        "V1Call debt D01",
+        "D01 anchor V1Wait",
+        "V1Call effect 2800.000",
+        "V1Wait effect 1000.000",
+        "FILTER (2800.000 > 1000.000)"
+      ]
+    },
+    {
+      "подцель": "V1Sms.candidate",
+      "правило": "R13",
+      "факт": "V1Sms candidate true",
+      "основания": [
+        "V1Sms allowed true",
+        "V1Sms strategy Sms",
+        "Sms baseline false",
+        "V1Sms debt D01",
+        "D01 valid true"
+      ]
+    },
+    {
+      "подцель": "V1Sms.gain",
+      "правило": "R14",
+      "факт": "V1Sms gain true",
+      "основания": [
+        "V1Sms candidate true",
+        "V1Sms debt D01",
+        "D01 anchor V1Wait",
+        "V1Sms effect 1995.000",
+        "V1Wait effect 1000.000",
+        "FILTER (1995.000 > 1000.000)"
+      ]
+    },
+    {
+      "подцель": "V1Wait.candidate",
+      "правило": "R13",
+      "пропуск": "Не найдено Wait :baseline false"
+    },
+    {
+      "подцель": "V1Wait.gain",
+      "правило": "R14",
+      "пропуск": "Не найдено V1Wait :candidate true"
+    },
+    {
+      "подцель": "V1Call.beaten",
+      "правило": "R15",
+      "пропуск": "Не выполнено сравнение (1995.000 > 2800.000)"
+    },
+    {
+      "подцель": "V1Call.beaten",
+      "правило": "R16",
+      "пропуск": "Не выполнено сравнение (1995.000 = 2800.000 && 5.0 < 200.0)"
+    },
+    {
+      "подцель": "V1Call.beaten",
+      "правило": "R17",
+      "пропуск": "Не выполнено сравнение (1995.000 = 2800.000 && 5.0 = 200.0 && STR(V1Sms) < STR(V1Call))"
+    },
+    {
+      "подцель": "V1Call.best",
+      "правило": "R18",
+      "факт": "V1Call best true",
+      "основания": [
+        "V1Call gain true",
+        "нет V1Call :beaten true"
+      ]
+    },
+    {
+      "подцель": "V1Sms.beaten",
+      "правило": "R15",
+      "факт": "V1Sms beaten true",
+      "основания": [
+        "V1Sms gain true",
+        "V1Sms debt D01",
+        "V1Call debt D01",
+        "V1Call gain true",
+        "V1Sms effect 1995.000",
+        "V1Call effect 2800.000",
+        "FILTER (2800.000 > 1995.000)"
+      ]
+    },
+    {
+      "подцель": "V1Sms.best",
+      "правило": "R18",
+      "пропуск": "Найден запрещённый факт V1Sms :beaten true"
+    },
+    {
+      "подцель": "V1Wait.beaten",
+      "правило": "R15",
+      "пропуск": "Не найдено V1Wait :gain true"
+    },
+    {
+      "подцель": "V1Wait.beaten",
+      "правило": "R16",
+      "пропуск": "Не найдено V1Wait :gain true"
+    },
+    {
+      "подцель": "V1Wait.beaten",
+      "правило": "R17",
+      "пропуск": "Не найдено V1Wait :gain true"
+    },
+    {
+      "подцель": "V1Wait.best",
+      "правило": "R18",
+      "пропуск": "Не найдено V1Wait :gain true"
+    },
+    {
+      "подцель": "D01.winner",
+      "правило": "R20",
+      "факт": "D01 winner V1Call",
+      "основания": [
+        "V1Call best true",
+        "V1Call debt D01"
+      ]
+    }
+  ],
+  "результат": "Подтверждена"
+}

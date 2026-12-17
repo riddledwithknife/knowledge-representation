@@ -1,0 +1,250 @@
+# Учебный черновик. Студенту проверить и адаптировать самостоятельно.
+@prefix : <urn:strategy:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:Role a :Group ; rdfs:label "Роли"@ru .
+:Metric a :Group ; rdfs:label "Цели и показатели"@ru .
+:Process a :Group ; rdfs:label "Процессы"@ru .
+:Info a :Group ; rdfs:label "Информация"@ru .
+:Physical a :Group ; rdfs:label "Оборудование"@ru .
+:Policy a :Group ; rdfs:label "Бизнес-правила"@ru .
+:System a :Group ; rdfs:label "Система"@ru .
+:Event a :Group ; rdfs:label "События"@ru .
+:nAgent a :Concept ; :group :Role ; rdfs:label "Специалист"@ru ; rdfs:comment "Сотрудник, выбирающий способ работы с одним долгом."@ru .
+:nReviewer a :Concept ; :group :Role ; rdfs:label "Контролёр"@ru ; rdfs:comment "Сотрудник, который разбирает случаи с нехваткой сведений."@ru .
+:nCustomer a :Concept ; :group :Role ; rdfs:label "Заёмщик"@ru ; rdfs:comment "Условная сторона, от которой возможен платёж."@ru .
+:nGoal a :Concept ; :group :Metric ; rdfs:label "Рост чистого возврата"@ru ; rdfs:comment "Цель получить больше средств за вычетом расходов."@ru .
+:nEffect a :Concept ; :group :Metric ; rdfs:label "Ожидаемый эффект"@ru ; rdfs:comment "Среднее поступление за период за вычетом затрат."@ru .
+:nProfit a :Concept ; :group :Metric ; rdfs:label "Преимущество"@ru ; rdfs:comment "Разница эффекта варианта и эффекта ожидания."@ru .
+:nChance a :Concept ; :group :Metric ; rdfs:label "Вероятность успеха"@ru ; rdfs:comment "Доля исходов, в которых поступит заданная сумма."@ru .
+:nAmount a :Concept ; :group :Metric ; rdfs:label "Платёж при успехе"@ru ; rdfs:comment "Сумма, поступающая при успешном исходе."@ru .
+:nCost a :Concept ; :group :Metric ; rdfs:label "Затраты"@ru ; rdfs:comment "Расходы на применение варианта при любом исходе."@ru .
+:nBalance a :Concept ; :group :Metric ; rdfs:label "Остаток"@ru ; rdfs:comment "Верхняя граница суммы, которую можно вернуть по долгу."@ru .
+:nBudget a :Concept ; :group :Metric ; rdfs:label "Бюджет"@ru ; rdfs:comment "Лимит расходов на один вариант для выбранного долга."@ru .
+:nHorizon a :Concept ; :group :Metric ; rdfs:label "Горизонт"@ru ; rdfs:comment "Общий интервал сравнения в днях."@ru .
+:nSelection a :Concept ; :group :Process ; rdfs:label "Выбор стратегии"@ru ; rdfs:comment "Порядок действий от выбора долга до выдачи совета."@ru .
+:nPick a :Concept ; :group :Process ; rdfs:label "Выбор долга"@ru ; rdfs:comment "Указание карточки, к которой относится расчёт."@ru .
+:nCheck a :Concept ; :group :Process ; rdfs:label "Проверка данных"@ru ; rdfs:comment "Поиск пропусков и некорректных оценок."@ru .
+:nFilter a :Concept ; :group :Process ; rdfs:label "Отбор вариантов"@ru ; rdfs:comment "Исключение недоступных и слишком дорогих действий."@ru .
+:nCalculate a :Concept ; :group :Process ; rdfs:label "Расчёт эффекта"@ru ; rdfs:comment "Переход от оценки поступления к чистому результату."@ru .
+:nCompare a :Concept ; :group :Process ; rdfs:label "Сравнение"@ru ; rdfs:comment "Сопоставление эффектов за один и тот же срок."@ru .
+:nAdvise a :Concept ; :group :Process ; rdfs:label "Выдача рекомендации"@ru ; rdfs:comment "Представление выбранного действия с основанием."@ru .
+:nAudit a :Concept ; :group :Process ; rdfs:label "Ручная проверка"@ru ; rdfs:comment "Разбор случая, для которого автоматический выбор невозможен."@ru .
+:nRecord a :Concept ; :group :Info ; rdfs:label "Запись"@ru ; rdfs:comment "Единица сведений в учебной базе."@ru .
+:nDebt a :Concept ; :group :Info ; rdfs:label "Долг"@ru ; rdfs:comment "Обязательство с непогашенным остатком."@ru .
+:nOverdue a :Concept ; :group :Info ; rdfs:label "Просроченный долг"@ru ; rdfs:comment "Долг, по которому прошёл срок оплаты."@ru .
+:nRetail a :Concept ; :group :Info ; rdfs:label "Розничная просрочка"@ru ; rdfs:comment "Просроченный долг физического лица."@ru .
+:nStrategy a :Concept ; :group :Info ; rdfs:label "Стратегия"@ru ; rdfs:comment "Способ действий специалиста на выбранном горизонте."@ru .
+:nActive a :Concept ; :group :Info ; rdfs:label "Активная стратегия"@ru ; rdfs:comment "Способ, предполагающий инициативу специалиста."@ru .
+:nPassive a :Concept ; :group :Info ; rdfs:label "Пассивная стратегия"@ru ; rdfs:comment "Наблюдение без инициирования контакта."@ru .
+:nChannel a :Concept ; :group :Info ; rdfs:label "Канал"@ru ; rdfs:comment "Средство, доступность которого проверяют перед выбором."@ru .
+:nDecision a :Concept ; :group :Info ; rdfs:label "Рекомендация"@ru ; rdfs:comment "Обоснованное предложение специалисту по одному долгу."@ru .
+:nHistory a :Concept ; :group :Info ; rdfs:label "Журнал решений"@ru ; rdfs:comment "Последовательность действий и оснований выбора."@ru .
+:nForecast a :Concept ; :group :Info ; rdfs:label "Прогноз"@ru ; rdfs:comment "Ручная оценка суммы и вероятности платежа."@ru .
+:nPortfolio a :Concept ; :group :Info ; rdfs:label "Реестр"@ru ; rdfs:comment "Источник учебных карточек долгов."@ru .
+:nWorkstation a :Concept ; :group :Physical ; rdfs:label "Рабочее место"@ru ; rdfs:comment "Компьютер специалиста для локальных расчётов."@ru .
+:nHandset a :Concept ; :group :Physical ; rdfs:label "Телефон"@ru ; rdfs:comment "Условное устройство для голосового канала."@ru .
+:nAssistant a :Concept ; :group :System ; rdfs:label "Модуль выбора"@ru ; rdfs:comment "Локальный помощник специалиста по взысканию."@ru .
+:nCalculator a :Concept ; :group :System ; rdfs:label "Калькулятор"@ru ; rdfs:comment "Часть модуля, которая вычисляет эффект."@ru .
+:nEngine a :Concept ; :group :System ; rdfs:label "Механизм вывода"@ru ; rdfs:comment "Часть модуля, применяющая условия выбора."@ru .
+:nStore a :Concept ; :group :System ; rdfs:label "База знаний"@ru ; rdfs:comment "Локальное хранилище понятий, оценок и правил."@ru .
+:nVariant a :Concept ; :group :Event ; rdfs:label "Оценка варианта"@ru ; rdfs:comment "Событие, связывающее долг, стратегию и результат за 30 дней."@ru .
+:nSituation a :Concept ; :group :Event ; rdfs:label "Ситуация"@ru ; rdfs:comment "Состояние, в котором принимают решение."@ru .
+:nReady a :Concept ; :group :Event ; rdfs:label "Данные собраны"@ru ; rdfs:comment "Все необходимые оценки заполнены."@ru .
+:nLack a :Concept ; :group :Event ; rdfs:label "Нехватка данных"@ru ; rdfs:comment "Пропуск, требующий ответа специалиста."@ru .
+:nLimit a :Concept ; :group :Event ; rdfs:label "Превышение лимита"@ru ; rdfs:comment "Затраты превышают доступный бюджет."@ru .
+:nScenario a :Concept ; :group :Event ; rdfs:label "Сценарий"@ru ; rdfs:comment "Исполняемая последовательность операций."@ru .
+:nScene a :Concept ; :group :Event ; rdfs:label "Сцена"@ru ; rdfs:comment "Одна ситуация в ходе выбора с условием перехода."@ru .
+:nRun a :Concept ; :group :Event ; rdfs:label "Запуск"@ru ; rdfs:comment "История одного исполнения процедуры."@ru .
+:nQuality a :Concept ; :group :Policy ; rdfs:label "Полнота"@ru ; rdfs:comment "Сравниваем только варианты с известными параметрами."@ru .
+:nAccess a :Concept ; :group :Policy ; rdfs:label "Доступность"@ru ; rdfs:comment "Для действия требуется доступный канал."@ru .
+:nCap a :Concept ; :group :Policy ; rdfs:label "Лимит затрат"@ru ; rdfs:comment "Расходы не могут превышать бюджет."@ru .
+:nBaseline a :Concept ; :group :Policy ; rdfs:label "Базовый вариант"@ru ; rdfs:comment "При отсутствии улучшения сохраняется ожидание."@ru .
+:nRank a :Concept ; :group :Policy ; rdfs:label "Порядок выбора"@ru ; rdfs:comment "Выше эффект, затем ниже затраты, затем меньше идентификатор."@ru .
+:nSafety a :Concept ; :group :Policy ; rdfs:label "Передача контролёру"@ru ; rdfs:comment "Неполный случай требует ручной проверки."@ru .
+:nD01 a :Concept ; :group :Info ; rdfs:label "Д-01"@ru .
+:nD02 a :Concept ; :group :Info ; rdfs:label "Д-02"@ru .
+:nWait a :Concept ; :group :Info ; rdfs:label "Ожидание"@ru .
+:nSms a :Concept ; :group :Info ; rdfs:label "SMS"@ru .
+:nCall a :Concept ; :group :Info ; rdfs:label "Звонок"@ru .
+:nOperator a :Concept ; :group :Role ; rdfs:label "Специалист А"@ru .
+:nExpert a :Concept ; :group :Role ; rdfs:label "Контролёр Б"@ru .
+:nVoiceLine a :Concept ; :group :Info ; rdfs:label "Голосовая линия"@ru .
+:nTextLine a :Concept ; :group :Info ; rdfs:label "Текстовый канал"@ru .
+:nDesk a :Concept ; :group :Physical ; rdfs:label "АРМ-01"@ru .
+:nLog a :Concept ; :group :Info ; rdfs:label "Журнал смены"@ru .
+:nIncomplete a :Concept ; :group :Event ; rdfs:label "Оценка не заполнена"@ru .
+:nComplete a :Concept ; :group :Event ; rdfs:label "Оценка подтверждена"@ru .
+:nOver a :Concept ; :group :Event ; rdfs:label "Вариант слишком дорог"@ru .
+:nV1Wait a :Concept ; :group :Event ; rdfs:label "Д-01 · Ожидание"@ru .
+:nV1Sms a :Concept ; :group :Event ; rdfs:label "Д-01 · SMS"@ru .
+:nV1Call a :Concept ; :group :Event ; rdfs:label "Д-01 · Звонок"@ru .
+:nV2Wait a :Concept ; :group :Event ; rdfs:label "Д-02 · Ожидание"@ru .
+:nV2Sms a :Concept ; :group :Event ; rdfs:label "Д-02 · SMS"@ru .
+:nV2Call a :Concept ; :group :Event ; rdfs:label "Д-02 · Звонок"@ru .
+:isa a :Relation ; rdfs:label "является"@ru ; :inverse "разновидность" ; :fromGroup :Role, :Info, :System, :Physical, :Event, :Metric ; :toGroup :Role, :Info, :System, :Physical, :Event, :Metric ; :transitive true .
+:individual a :Relation ; rdfs:label "экземпляр"@ru ; :inverse "имеет экземпляр" ; :fromGroup :Role, :Info, :System, :Physical, :Event, :Metric ; :toGroup :Role, :Info, :System, :Physical, :Event, :Metric ; :transitive false .
+:feature a :Relation ; rdfs:label "имеет свойство"@ru ; :inverse "характеризует" ; :fromGroup :Info, :Event, :Process, :System ; :toGroup :Metric, :Info ; :transitive false .
+:part a :Relation ; rdfs:label "входит в"@ru ; :inverse "включает" ; :fromGroup :Process, :System ; :toGroup :Process, :System ; :transitive true .
+:performs a :Relation ; rdfs:label "выполняет"@ru ; :inverse "выполняется" ; :fromGroup :Role ; :toGroup :Process ; :transitive false .
+:uses a :Relation ; rdfs:label "использует"@ru ; :inverse "используется" ; :fromGroup :Process, :Role, :System, :Info ; :toGroup :Info, :System, :Physical, :Metric, :Event ; :transitive false .
+:creates a :Relation ; rdfs:label "создаёт"@ru ; :inverse "создано" ; :fromGroup :Process, :System, :Role ; :toGroup :Info, :Metric, :Event ; :transitive false .
+:automates a :Relation ; rdfs:label "автоматизирует"@ru ; :inverse "автоматизировано" ; :fromGroup :System ; :toGroup :Process ; :transitive false .
+:causes a :Relation ; rdfs:label "вызывает"@ru ; :inverse "вызвано" ; :fromGroup :Process, :Event, :Metric ; :toGroup :Process, :Event, :Metric ; :transitive false .
+:before a :Relation ; rdfs:label "предшествует"@ru ; :inverse "следует" ; :fromGroup :Process ; :toGroup :Process ; :transitive true .
+:limits a :Relation ; rdfs:label "ограничивает"@ru ; :inverse "регулируется" ; :fromGroup :Policy ; :toGroup :Process, :Info, :Event ; :transitive false .
+:assesses a :Relation ; rdfs:label "оценивает"@ru ; :inverse "оценивается" ; :fromGroup :Event ; :toGroup :Info ; :transitive false .
+:applies a :Relation ; rdfs:label "применяет"@ru ; :inverse "применяется" ; :fromGroup :Event ; :toGroup :Info ; :transitive false .
+:result a :Relation ; rdfs:label "даёт результат"@ru ; :inverse "получен из" ; :fromGroup :Event ; :toGroup :Metric ; :transitive false .
+
+:nDebt :isa :nRecord .
+:nOverdue :isa :nDebt .
+:nRetail :isa :nOverdue .
+:nStrategy :isa :nRecord .
+:nActive :isa :nStrategy .
+:nPassive :isa :nStrategy .
+:nChannel :isa :nRecord .
+:nDecision :isa :nRecord .
+:nHistory :isa :nRecord .
+:nForecast :isa :nRecord .
+:nPortfolio :isa :nRecord .
+:nReady :isa :nSituation .
+:nLack :isa :nSituation .
+:nLimit :isa :nSituation .
+:nVariant :isa :nSituation .
+:nScene :isa :nSituation .
+:nRun :isa :nScenario .
+:nD01 :individual :nRetail .
+:nD02 :individual :nRetail .
+:nWait :individual :nPassive .
+:nSms :individual :nActive .
+:nCall :individual :nActive .
+:nOperator :individual :nAgent .
+:nExpert :individual :nReviewer .
+:nVoiceLine :individual :nChannel .
+:nTextLine :individual :nChannel .
+:nDesk :individual :nWorkstation .
+:nLog :individual :nHistory .
+:nIncomplete :individual :nLack .
+:nComplete :individual :nReady .
+:nOver :individual :nLimit .
+:nV1Wait :individual :nVariant .
+:nV1Wait :assesses :nD01 .
+:nV1Wait :applies :nWait .
+:nV1Wait :result :nEffect .
+:nV1Sms :individual :nVariant .
+:nV1Sms :assesses :nD01 .
+:nV1Sms :applies :nSms .
+:nV1Sms :result :nEffect .
+:nV1Call :individual :nVariant .
+:nV1Call :assesses :nD01 .
+:nV1Call :applies :nCall .
+:nV1Call :result :nEffect .
+:nV2Wait :individual :nVariant .
+:nV2Wait :assesses :nD02 .
+:nV2Wait :applies :nWait .
+:nV2Wait :result :nEffect .
+:nV2Sms :individual :nVariant .
+:nV2Sms :assesses :nD02 .
+:nV2Sms :applies :nSms .
+:nV2Sms :result :nEffect .
+:nV2Call :individual :nVariant .
+:nV2Call :assesses :nD02 .
+:nV2Call :applies :nCall .
+:nV2Call :result :nEffect .
+:nAgent :performs :nSelection .
+:nAgent :performs :nPick .
+:nAgent :performs :nCompare .
+:nAgent :performs :nAdvise .
+:nReviewer :performs :nAudit .
+:nReviewer :performs :nCheck .
+:nCustomer :uses :nDecision .
+:nAgent :uses :nWorkstation .
+:nAgent :uses :nAssistant .
+:nAgent :uses :nHistory .
+:nReviewer :uses :nWorkstation .
+:nReviewer :uses :nHistory .
+:nCall :uses :nHandset .
+:nCall :uses :nVoiceLine .
+:nSms :uses :nTextLine .
+:nAssistant :automates :nSelection .
+:nAssistant :automates :nCheck .
+:nAssistant :automates :nAdvise .
+:nAssistant :uses :nStore .
+:nAssistant :uses :nWorkstation .
+:nCalculator :automates :nCalculate .
+:nCalculator :creates :nEffect .
+:nEngine :automates :nCompare .
+:nEngine :automates :nFilter .
+:nEngine :uses :nStore .
+:nCalculator :part :nAssistant .
+:nEngine :part :nAssistant .
+:nStore :part :nAssistant .
+:nDebt :feature :nBalance .
+:nDebt :feature :nBudget .
+:nOverdue :feature :nHorizon .
+:nRetail :feature :nForecast .
+:nStrategy :feature :nHorizon .
+:nActive :feature :nChannel .
+:nVariant :feature :nChance .
+:nVariant :feature :nAmount .
+:nVariant :feature :nCost .
+:nVariant :feature :nHorizon .
+:nSelection :feature :nGoal .
+:nDecision :feature :nEffect .
+:nDecision :feature :nProfit .
+:nPick :uses :nPortfolio .
+:nPick :uses :nOverdue .
+:nCheck :uses :nForecast .
+:nCheck :uses :nBalance .
+:nFilter :uses :nBudget .
+:nFilter :uses :nChannel .
+:nFilter :uses :nCost .
+:nCalculate :uses :nForecast .
+:nCalculate :uses :nChance .
+:nCalculate :uses :nAmount .
+:nCalculate :uses :nCost .
+:nCompare :uses :nEffect .
+:nCompare :uses :nPassive .
+:nAdvise :uses :nStrategy .
+:nAudit :uses :nHistory .
+:nAudit :uses :nForecast .
+:nCheck :creates :nReady .
+:nCheck :creates :nLack .
+:nFilter :creates :nLimit .
+:nCalculate :creates :nEffect .
+:nCompare :creates :nProfit .
+:nAdvise :creates :nDecision .
+:nAdvise :creates :nHistory .
+:nAudit :creates :nForecast .
+:nLack :causes :nAudit .
+:nReady :causes :nFilter .
+:nLimit :causes :nCompare .
+:nProfit :causes :nGoal .
+:nQuality :limits :nCheck .
+:nQuality :limits :nVariant .
+:nAccess :limits :nFilter .
+:nAccess :limits :nActive .
+:nCap :limits :nFilter .
+:nCap :limits :nDebt .
+:nBaseline :limits :nCompare .
+:nBaseline :limits :nPassive .
+:nRank :limits :nCompare .
+:nRank :limits :nAdvise .
+:nSafety :limits :nAudit .
+:nSafety :limits :nCheck .
+:nPick :before :nCheck .
+:nCheck :before :nFilter .
+:nFilter :before :nCalculate .
+:nCalculate :before :nCompare .
+:nCompare :before :nAdvise .
+:nPick :part :nSelection .
+:nCheck :part :nSelection .
+:nFilter :part :nSelection .
+:nCalculate :part :nSelection .
+:nCompare :part :nSelection .
+:nAdvise :part :nSelection .
+:nAudit :part :nSelection .

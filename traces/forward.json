@@ -1,0 +1,387 @@
+[
+  {
+    "цикл": 1,
+    "правило": "R01",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call known true": [
+        "V1Call debt D01",
+        "V1Call effect 2800.000"
+      ],
+      "V1Sms known true": [
+        "V1Sms debt D01",
+        "V1Sms effect 1995.000"
+      ],
+      "V1Wait known true": [
+        "V1Wait debt D01",
+        "V1Wait effect 1000.000"
+      ],
+      "V2Call known true": [
+        "V2Call debt D02",
+        "V2Call effect 1300.000"
+      ],
+      "V2Sms known true": [
+        "V2Sms debt D02",
+        "V2Sms effect 395.000"
+      ],
+      "V2Wait known true": [
+        "V2Wait debt D02",
+        "V2Wait effect 500.000"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 2,
+    "правило": "R02",
+    "приоритет": 1,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 3,
+    "правило": "R03",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call open true": [
+        "V1Call debt D01",
+        "V1Call available true"
+      ],
+      "V1Sms open true": [
+        "V1Sms debt D01",
+        "V1Sms available true"
+      ],
+      "V1Wait open true": [
+        "V1Wait debt D01",
+        "V1Wait available true"
+      ],
+      "V2Call open true": [
+        "V2Call debt D02",
+        "V2Call available true"
+      ],
+      "V2Sms open true": [
+        "V2Sms debt D02",
+        "V2Sms available true"
+      ],
+      "V2Wait open true": [
+        "V2Wait debt D02",
+        "V2Wait available true"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 4,
+    "правило": "R04",
+    "приоритет": 1,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 5,
+    "правило": "R05",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call within true": [
+        "V1Call debt D01",
+        "V1Call cost 200.0",
+        "D01 budget 500.0",
+        "FILTER (200.0 <= 500.0)"
+      ],
+      "V1Sms within true": [
+        "V1Sms debt D01",
+        "V1Sms cost 5.0",
+        "D01 budget 500.0",
+        "FILTER (5.0 <= 500.0)"
+      ],
+      "V1Wait within true": [
+        "V1Wait debt D01",
+        "V1Wait cost 0.0",
+        "D01 budget 500.0",
+        "FILTER (0.0 <= 500.0)"
+      ],
+      "V2Sms within true": [
+        "V2Sms debt D02",
+        "V2Sms cost 5.0",
+        "D02 budget 20.0",
+        "FILTER (5.0 <= 20.0)"
+      ],
+      "V2Wait within true": [
+        "V2Wait debt D02",
+        "V2Wait cost 0.0",
+        "D02 budget 20.0",
+        "FILTER (0.0 <= 20.0)"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 6,
+    "правило": "R06",
+    "приоритет": 1,
+    "добавлено": {
+      "V2Call expensive true": [
+        "V2Call debt D02",
+        "V2Call cost 200.0",
+        "D02 budget 20.0",
+        "FILTER (200.0 > 20.0)"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 7,
+    "правило": "R07",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call allowed true": [
+        "V1Call known true",
+        "V1Call open true",
+        "V1Call within true"
+      ],
+      "V1Sms allowed true": [
+        "V1Sms known true",
+        "V1Sms open true",
+        "V1Sms within true"
+      ],
+      "V1Wait allowed true": [
+        "V1Wait known true",
+        "V1Wait open true",
+        "V1Wait within true"
+      ],
+      "V2Sms allowed true": [
+        "V2Sms known true",
+        "V2Sms open true",
+        "V2Sms within true"
+      ],
+      "V2Wait allowed true": [
+        "V2Wait known true",
+        "V2Wait open true",
+        "V2Wait within true"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 8,
+    "правило": "R08",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Wait base true": [
+        "V1Wait allowed true",
+        "V1Wait strategy Wait",
+        "Wait baseline true"
+      ],
+      "V2Wait base true": [
+        "V2Wait allowed true",
+        "V2Wait strategy Wait",
+        "Wait baseline true"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 9,
+    "правило": "R09",
+    "приоритет": 1,
+    "добавлено": {
+      "D01 anchor V1Wait": [
+        "V1Wait base true",
+        "V1Wait debt D01"
+      ],
+      "D02 anchor V2Wait": [
+        "V2Wait base true",
+        "V2Wait debt D02"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 10,
+    "правило": "R11",
+    "приоритет": 2,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 11,
+    "правило": "R10",
+    "приоритет": 1,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 12,
+    "правило": "R12",
+    "приоритет": 1,
+    "добавлено": {
+      "D01 valid true": [
+        "D01 anchor V1Wait",
+        "нет D01 :review true"
+      ],
+      "D02 valid true": [
+        "D02 anchor V2Wait",
+        "нет D02 :review true"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 13,
+    "правило": "R13",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call candidate true": [
+        "V1Call allowed true",
+        "V1Call strategy Call",
+        "Call baseline false",
+        "V1Call debt D01",
+        "D01 valid true"
+      ],
+      "V1Sms candidate true": [
+        "V1Sms allowed true",
+        "V1Sms strategy Sms",
+        "Sms baseline false",
+        "V1Sms debt D01",
+        "D01 valid true"
+      ],
+      "V2Sms candidate true": [
+        "V2Sms allowed true",
+        "V2Sms strategy Sms",
+        "Sms baseline false",
+        "V2Sms debt D02",
+        "D02 valid true"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 14,
+    "правило": "R14",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call gain true": [
+        "V1Call candidate true",
+        "V1Call debt D01",
+        "D01 anchor V1Wait",
+        "V1Call effect 2800.000",
+        "V1Wait effect 1000.000",
+        "FILTER (2800.000 > 1000.000)"
+      ],
+      "V1Sms gain true": [
+        "V1Sms candidate true",
+        "V1Sms debt D01",
+        "D01 anchor V1Wait",
+        "V1Sms effect 1995.000",
+        "V1Wait effect 1000.000",
+        "FILTER (1995.000 > 1000.000)"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 15,
+    "правило": "R15",
+    "приоритет": 3,
+    "добавлено": {
+      "V1Sms beaten true": [
+        "V1Sms gain true",
+        "V1Sms debt D01",
+        "V1Call debt D01",
+        "V1Call gain true",
+        "V1Sms effect 1995.000",
+        "V1Call effect 2800.000",
+        "FILTER (2800.000 > 1995.000)"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 16,
+    "правило": "R16",
+    "приоритет": 2,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 17,
+    "правило": "R17",
+    "приоритет": 1,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 18,
+    "правило": "R18",
+    "приоритет": 1,
+    "добавлено": {
+      "V1Call best true": [
+        "V1Call gain true",
+        "нет V1Call :beaten true"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 19,
+    "правило": "R20",
+    "приоритет": 10,
+    "добавлено": {
+      "D01 winner V1Call": [
+        "V1Call best true",
+        "V1Call debt D01"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "цикл": 20,
+    "правило": "R19",
+    "приоритет": 1,
+    "добавлено": {
+      "D02 winner V2Wait": [
+        "D02 valid true",
+        "D02 anchor V2Wait"
+      ]
+    },
+    "конфликты": [
+      "D01 winner V1Wait → D01 winner V1Call по R20 (приоритет 10, затем ID)"
+    ]
+  },
+  {
+    "цикл": 21,
+    "правило": "R22",
+    "приоритет": 20,
+    "добавлено": {},
+    "конфликты": [],
+    "пропуск": "Нет подстановок для P и A"
+  },
+  {
+    "цикл": 22,
+    "правило": "R21",
+    "приоритет": 1,
+    "добавлено": {
+      "D01 route Voice": [
+        "D01 winner V1Call",
+        "V1Call strategy Call",
+        "Call destination Voice"
+      ],
+      "D02 route Observe": [
+        "D02 winner V2Wait",
+        "V2Wait strategy Wait",
+        "Wait destination Observe"
+      ]
+    },
+    "конфликты": []
+  },
+  {
+    "итог": "Неподвижная точка",
+    "фактов": 40
+  }
+]

@@ -1,0 +1,205 @@
+# Учебный черновик. Студенту проверить и адаптировать самостоятельно.
+@prefix : <urn:strategy:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:R01 a :Rule ; rdfs:label "Полная оценка"@ru ; :scope :Flow ; :source :nQuality ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :debt ?d" ;
+    :premise "?v :effect ?e" ; :conclusion "?v :known true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :known true } WHERE {
+  ?v :debt ?d .
+  ?v :effect ?e
+}""" .
+
+:R02 a :Rule ; rdfs:label "Отсутствует оценка"@ru ; :scope :Flow ; :source :nQuality ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :debt ?d" ;
+    :premise "! ?v :known true" ; :conclusion "?d :missing true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :missing true } WHERE {
+  ?v :debt ?d .
+  FILTER NOT EXISTS { ?v :known true }
+}""" .
+
+:R03 a :Rule ; rdfs:label "Открытый канал"@ru ; :scope :Flow ; :source :nAccess ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :debt ?d" ;
+    :premise "?v :available true" ; :conclusion "?v :open true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :open true } WHERE {
+  ?v :debt ?d .
+  ?v :available true
+}""" .
+
+:R04 a :Rule ; rdfs:label "Недоступный канал"@ru ; :scope :Flow ; :source :nAccess ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :debt ?d" ;
+    :premise "?v :available false" ; :conclusion "?v :blocked true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :blocked true } WHERE {
+  ?v :debt ?d .
+  ?v :available false
+}""" .
+
+:R05 a :Rule ; rdfs:label "Доступные расходы"@ru ; :scope :Flow ; :source :nCap ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :debt ?d" ;
+    :premise "?v :cost ?c . ?d :budget ?b . FILTER(?c <= ?b)" ; :conclusion "?v :within true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :within true } WHERE {
+  ?v :debt ?d .
+  ?v :cost ?c . ?d :budget ?b . FILTER(?c <= ?b)
+}""" .
+
+:R06 a :Rule ; rdfs:label "Слишком дорого"@ru ; :scope :Flow ; :source :nCap ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :debt ?d" ;
+    :premise "?v :cost ?c . ?d :budget ?b . FILTER(?c > ?b)" ; :conclusion "?v :expensive true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :expensive true } WHERE {
+  ?v :debt ?d .
+  ?v :cost ?c . ?d :budget ?b . FILTER(?c > ?b)
+}""" .
+
+:R07 a :Rule ; rdfs:label "Допуск к сравнению"@ru ; :scope :Flow ; :source :nAccess ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :known true" ;
+    :premise "?v :open true . ?v :within true" ; :conclusion "?v :allowed true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :allowed true } WHERE {
+  ?v :known true .
+  ?v :open true . ?v :within true
+}""" .
+
+:R08 a :Rule ; rdfs:label "Допустимое ожидание"@ru ; :scope :Flow ; :source :nBaseline ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :allowed true" ;
+    :premise "?v :strategy ?s . ?s :baseline true" ; :conclusion "?v :base true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :base true } WHERE {
+  ?v :allowed true .
+  ?v :strategy ?s . ?s :baseline true
+}""" .
+
+:R09 a :Rule ; rdfs:label "База для долга"@ru ; :scope :Flow ; :source :nBaseline ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :base true" ;
+    :premise "?v :debt ?d" ; :conclusion "?d :anchor ?v" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :anchor ?v } WHERE {
+  ?v :base true .
+  ?v :debt ?d
+}""" .
+
+:R10 a :Rule ; rdfs:label "Нет базы"@ru ; :scope :Flow ; :source :nSafety ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?d :balance ?b" ;
+    :premise "! ?d :anchor ?w" ; :conclusion "?d :review true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :review true } WHERE {
+  ?d :balance ?b .
+  FILTER NOT EXISTS { ?d :anchor ?w }
+}""" .
+
+:R11 a :Rule ; rdfs:label "Запрос данных"@ru ; :scope :Flow ; :source :nSafety ;
+    :priority 2 ; :postAction "log_event" ; :precondition "?d :balance ?b" ;
+    :premise "?d :missing true" ; :conclusion "?d :review true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :review true } WHERE {
+  ?d :balance ?b .
+  ?d :missing true
+}""" .
+
+:R12 a :Rule ; rdfs:label "Разрешить выбор"@ru ; :scope :Flow ; :source :nQuality ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?d :anchor ?w" ;
+    :premise "! ?d :review true" ; :conclusion "?d :valid true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :valid true } WHERE {
+  ?d :anchor ?w .
+  FILTER NOT EXISTS { ?d :review true }
+}""" .
+
+:R13 a :Rule ; rdfs:label "Активная альтернатива"@ru ; :scope :Flow ; :source :nAccess ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :allowed true" ;
+    :premise "?v :strategy ?s . ?s :baseline false . ?v :debt ?d . ?d :valid true" ; :conclusion "?v :candidate true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :candidate true } WHERE {
+  ?v :allowed true .
+  ?v :strategy ?s . ?s :baseline false . ?v :debt ?d . ?d :valid true
+}""" .
+
+:R14 a :Rule ; rdfs:label "Строгое улучшение"@ru ; :scope :Flow ; :source :nBaseline ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :candidate true" ;
+    :premise "?v :debt ?d . ?d :anchor ?w . ?v :effect ?e . ?w :effect ?a . FILTER(?e > ?a)" ; :conclusion "?v :gain true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :gain true } WHERE {
+  ?v :candidate true .
+  ?v :debt ?d . ?d :anchor ?w . ?v :effect ?e . ?w :effect ?a . FILTER(?e > ?a)
+}""" .
+
+:R15 a :Rule ; rdfs:label "Проигрыш по эффекту"@ru ; :scope :Flow ; :source :nRank ;
+    :priority 3 ; :postAction "log_event" ; :precondition "?v :gain true" ;
+    :premise "?v :debt ?d . ?u :debt ?d . ?u :gain true . ?v :effect ?e . ?u :effect ?f . FILTER(?f > ?e)" ; :conclusion "?v :beaten true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :beaten true } WHERE {
+  ?v :gain true .
+  ?v :debt ?d . ?u :debt ?d . ?u :gain true . ?v :effect ?e . ?u :effect ?f . FILTER(?f > ?e)
+}""" .
+
+:R16 a :Rule ; rdfs:label "Проигрыш по цене"@ru ; :scope :Flow ; :source :nRank ;
+    :priority 2 ; :postAction "log_event" ; :precondition "?v :gain true" ;
+    :premise "?v :debt ?d . ?u :debt ?d . ?u :gain true . ?v :effect ?e . ?u :effect ?f . ?v :cost ?c . ?u :cost ?k . FILTER(?f = ?e && ?k < ?c)" ; :conclusion "?v :beaten true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :beaten true } WHERE {
+  ?v :gain true .
+  ?v :debt ?d . ?u :debt ?d . ?u :gain true . ?v :effect ?e . ?u :effect ?f . ?v :cost ?c . ?u :cost ?k . FILTER(?f = ?e && ?k < ?c)
+}""" .
+
+:R17 a :Rule ; rdfs:label "Порядок ID"@ru ; :scope :Flow ; :source :nRank ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :gain true" ;
+    :premise "?v :debt ?d . ?u :debt ?d . ?u :gain true . ?v :effect ?e . ?u :effect ?f . ?v :cost ?c . ?u :cost ?k . FILTER(?f = ?e && ?k = ?c && STR(?u) < STR(?v))" ; :conclusion "?v :beaten true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :beaten true } WHERE {
+  ?v :gain true .
+  ?v :debt ?d . ?u :debt ?d . ?u :gain true . ?v :effect ?e . ?u :effect ?f . ?v :cost ?c . ?u :cost ?k . FILTER(?f = ?e && ?k = ?c && STR(?u) < STR(?v))
+}""" .
+
+:R18 a :Rule ; rdfs:label "Победитель сравнения"@ru ; :scope :Flow ; :source :nRank ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?v :gain true" ;
+    :premise "! ?v :beaten true" ; :conclusion "?v :best true" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?v :best true } WHERE {
+  ?v :gain true .
+  FILTER NOT EXISTS { ?v :beaten true }
+}""" .
+
+:R19 a :Rule ; rdfs:label "Оставить ожидание"@ru ; :scope :Flow ; :source :nBaseline ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?d :valid true" ;
+    :premise "?d :anchor ?w" ; :conclusion "?d :winner ?w" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :winner ?w } WHERE {
+  ?d :valid true .
+  ?d :anchor ?w
+}""" .
+
+:R20 a :Rule ; rdfs:label "Выбрать улучшение"@ru ; :scope :Flow ; :source :nRank ;
+    :priority 10 ; :postAction "log_event" ; :precondition "?v :best true" ;
+    :premise "?v :debt ?d" ; :conclusion "?d :winner ?v" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :winner ?v } WHERE {
+  ?v :best true .
+  ?v :debt ?d
+}""" .
+
+:R21 a :Rule ; rdfs:label "Направить к рекомендации"@ru ; :scope :Flow ; :source :nRank ;
+    :priority 1 ; :postAction "log_event" ; :precondition "?d :winner ?v" ;
+    :premise "?v :strategy ?s . ?s :destination ?t" ; :conclusion "?d :route ?t" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :route ?t } WHERE {
+  ?d :winner ?v .
+  ?v :strategy ?s . ?s :destination ?t
+}""" .
+
+:R22 a :Rule ; rdfs:label "Ветка исключения"@ru ; :scope :Flow ; :source :nSafety ;
+    :priority 20 ; :postAction "log_event" ; :precondition "?d :review true" ;
+    :premise "?d :balance ?b" ; :conclusion "?d :route :Manual" ;
+    :core """PREFIX : <urn:strategy:>
+INSERT { ?d :route :Manual } WHERE {
+  ?d :review true .
+  ?d :balance ?b
+}""" .
+

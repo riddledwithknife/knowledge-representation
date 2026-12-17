@@ -1,0 +1,53 @@
+# Учебный черновик. Студенту проверить и адаптировать самостоятельно.
+@prefix : <urn:strategy:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:shapecurrency a sh:PropertyShape ; sh:targetClass :Record ; sh:path :currency ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:minCount 1 .
+:shapebalance a sh:PropertyShape ; sh:targetClass :Debt ; sh:path :balance ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ; sh:minInclusive 0 .
+:shapebudget a sh:PropertyShape ; sh:targetClass :Debt ; sh:path :budget ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ; sh:minInclusive 0 .
+:shapebaseline a sh:PropertyShape ; sh:targetClass :Strategy ; sh:path :baseline ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 .
+:shapedestination a sh:PropertyShape ; sh:targetClass :Strategy ; sh:path :destination ; sh:class :Scene ; sh:maxCount 1 ; sh:minCount 1 .
+:shapedays a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :days ; sh:datatype xsd:integer ; sh:maxCount 1 ; sh:minCount 1 .
+:shapedebt a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :debt ; sh:class :Debt ; sh:maxCount 1 ; sh:minCount 1 .
+:shapestrategy a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :strategy ; sh:class :Strategy ; sh:maxCount 1 ; sh:minCount 1 .
+:shapeavailable a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :available ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 1 .
+:shapep a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :p ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 0 ; sh:minInclusive 0 ; sh:maxInclusive 1 .
+:shapeamount a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :amount ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ; sh:minInclusive 0 .
+:shapecost a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :cost ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 1 ; sh:minInclusive 0 .
+:shapeeffect a sh:PropertyShape ; sh:targetClass :Variant ; sh:path :effect ; sh:datatype xsd:decimal ; sh:maxCount 1 ; sh:minCount 0 .
+:shapeexception a sh:PropertyShape ; sh:targetClass :Situation ; sh:path :exception ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:minCount 0 .
+:amountLimit a sh:NodeShape ; sh:targetClass :Variant ; sh:sparql :checkLimit .
+:checkLimit sh:message "Платёж R превышает остаток долга"@ru ;
+    sh:select """PREFIX : <urn:strategy:>
+    SELECT $this WHERE { $this :amount ?r ; :debt/:balance ?b . FILTER(?r > ?b) }""" .
+
+# Проверяем также значения на самих прототипах, пока экземпляров нет.
+:shapep sh:targetSubjectsOf :p .
+:shapeamount sh:targetSubjectsOf :amount .
+:shapecost sh:targetSubjectsOf :cost .
+:shapebudget sh:targetSubjectsOf :budget .
+:shapebalance sh:targetSubjectsOf :balance .
+:shapedestination sh:targetSubjectsOf :destination .
+
+# У конечной сцены вместо исходящей дуги указано действие завершения.
+:sceneShape a sh:NodeShape ; sh:targetClass :Scene ;
+    sh:property :preShape, :activityShape, :outcomeShape, :operationShape, :nextShape ;
+    sh:or ( [ sh:property [ sh:path :nextScene ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path :operation ; sh:hasValue :Finish ] ] ) ;
+    sh:message "Сцена без перехода должна завершать процедуру"@ru .
+:preShape sh:path :requirement ; sh:minCount 1 ; sh:maxCount 1 .
+:activityShape sh:path :activity ; sh:minCount 1 ; sh:maxCount 1 .
+:outcomeShape sh:path :outcome ; sh:minCount 1 ; sh:maxCount 1 .
+:operationShape sh:path :operation ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:in ( :Choose :Validate :Eligible :Score :Decide :Finish ) .
+:nextShape sh:path :nextScene ; sh:class :Scene .
+:firstShape a sh:PropertyShape ; sh:targetSubjectsOf :firstScene ;
+    sh:path :firstScene ; sh:class :Scene ; sh:maxCount 1 .
+:runShape a sh:NodeShape ; sh:targetClass :Run ;
+    sh:property :caseShape, :currentShape, :procedureShape .
+:caseShape sh:path :case ; sh:class :Debt ; sh:minCount 1 ; sh:maxCount 1 .
+:currentShape sh:path :current ; sh:class :Scene ; sh:minCount 1 ; sh:maxCount 1 .
+:procedureShape sh:path :procedure ; sh:class :Scenario ; sh:minCount 1 ; sh:maxCount 1 .

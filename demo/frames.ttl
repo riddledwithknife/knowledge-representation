@@ -1,0 +1,204 @@
+# Учебный черновик. Студенту проверить и адаптировать самостоятельно.
+@prefix : <urn:strategy:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:Agent a owl:Class ; rdfs:label "Специалист"@ru ; :concept :nAgent ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Reviewer a owl:Class ; rdfs:label "Контролёр"@ru ; :concept :nReviewer ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Customer a owl:Class ; rdfs:label "Заёмщик"@ru ; :concept :nCustomer ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Record a owl:Class ; rdfs:label "Запись"@ru ; :concept :nRecord ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :currency "₽" .
+:Debt a owl:Class ; rdfs:label "Долг"@ru ; :concept :nDebt ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record; :budget 500.0 .
+:Overdue a owl:Class ; rdfs:label "Просроченный долг"@ru ; :concept :nOverdue ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Debt .
+:Retail a owl:Class ; rdfs:label "Розничная просрочка"@ru ; :concept :nRetail ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Overdue; :budget 400.0 .
+:Strategy a owl:Class ; rdfs:label "Стратегия"@ru ; :concept :nStrategy ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record .
+:Active a owl:Class ; rdfs:label "Активная стратегия"@ru ; :concept :nActive ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Strategy; :baseline false .
+:Passive a owl:Class ; rdfs:label "Пассивная стратегия"@ru ; :concept :nPassive ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Strategy; :baseline true .
+:Channel a owl:Class ; rdfs:label "Канал"@ru ; :concept :nChannel ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record .
+:Decision a owl:Class ; rdfs:label "Рекомендация"@ru ; :concept :nDecision ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record .
+:History a owl:Class ; rdfs:label "Журнал решений"@ru ; :concept :nHistory ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record .
+:Forecast a owl:Class ; rdfs:label "Прогноз"@ru ; :concept :nForecast ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record .
+:Portfolio a owl:Class ; rdfs:label "Реестр"@ru ; :concept :nPortfolio ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Record .
+:Workstation a owl:Class ; rdfs:label "Рабочее место"@ru ; :concept :nWorkstation ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Handset a owl:Class ; rdfs:label "Телефон"@ru ; :concept :nHandset ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Assistant a owl:Class ; rdfs:label "Модуль выбора"@ru ; :concept :nAssistant ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Calculator a owl:Class ; rdfs:label "Калькулятор"@ru ; :concept :nCalculator ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Engine a owl:Class ; rdfs:label "Механизм вывода"@ru ; :concept :nEngine ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Store a owl:Class ; rdfs:label "База знаний"@ru ; :concept :nStore ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Variant a owl:Class ; rdfs:label "Оценка варианта"@ru ; :concept :nVariant ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Situation; :days 30 .
+:Situation a owl:Class ; rdfs:label "Ситуация"@ru ; :concept :nSituation ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Ready a owl:Class ; rdfs:label "Данные собраны"@ru ; :concept :nReady ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Situation .
+:Lack a owl:Class ; rdfs:label "Нехватка данных"@ru ; :concept :nLack ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Situation .
+:Limit a owl:Class ; rdfs:label "Превышение лимита"@ru ; :concept :nLimit ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Situation .
+:Scenario a owl:Class ; rdfs:label "Сценарий"@ru ; :concept :nScenario ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Scene a owl:Class ; rdfs:label "Сцена"@ru ; :concept :nScene ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Situation .
+:Run a owl:Class ; rdfs:label "Запуск"@ru ; :concept :nRun ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; rdfs:subClassOf :Scenario .
+:D01 a :Retail ; rdfs:label "Д-01"@ru ; :concept :nD01 ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :balance 50000.0 ; :budget 500.0 .
+:D02 a :Retail ; rdfs:label "Д-02"@ru ; :concept :nD02 ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :balance 18000.0 ; :budget 20.0 .
+:Wait a :Passive ; rdfs:label "Ожидание"@ru ; :concept :nWait ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :destination :Observe .
+:Sms a :Active ; rdfs:label "SMS"@ru ; :concept :nSms ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :destination :Message .
+:Call a :Active ; rdfs:label "Звонок"@ru ; :concept :nCall ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :destination :Voice .
+:Operator a :Agent ; rdfs:label "Специалист А"@ru ; :concept :nOperator ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Expert a :Reviewer ; rdfs:label "Контролёр Б"@ru ; :concept :nExpert ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:VoiceLine a :Channel ; rdfs:label "Голосовая линия"@ru ; :concept :nVoiceLine ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:TextLine a :Channel ; rdfs:label "Текстовый канал"@ru ; :concept :nTextLine ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Desk a :Workstation ; rdfs:label "АРМ-01"@ru ; :concept :nDesk ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Log a :History ; rdfs:label "Журнал смены"@ru ; :concept :nLog ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Incomplete a :Lack ; rdfs:label "Оценка не заполнена"@ru ; :concept :nIncomplete ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :exception true .
+:Complete a :Ready ; rdfs:label "Оценка подтверждена"@ru ; :concept :nComplete ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:Over a :Limit ; rdfs:label "Вариант слишком дорог"@ru ; :concept :nOver ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример"  .
+:V1Wait a :Variant ; rdfs:label "Д-01 · Ожидание"@ru ; :concept :nV1Wait ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :debt :D01 ; :strategy :Wait ; :available true ; :p 0.10 ; :amount 10000.0 ; :cost 0.0 .
+:V1Sms a :Variant ; rdfs:label "Д-01 · SMS"@ru ; :concept :nV1Sms ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :debt :D01 ; :strategy :Sms ; :available true ; :p 0.20 ; :amount 10000.0 ; :cost 5.0 .
+:V1Call a :Variant ; rdfs:label "Д-01 · Звонок"@ru ; :concept :nV1Call ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :debt :D01 ; :strategy :Call ; :available true ; :p 0.30 ; :amount 10000.0 ; :cost 200.0 .
+:V2Wait a :Variant ; rdfs:label "Д-02 · Ожидание"@ru ; :concept :nV2Wait ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :debt :D02 ; :strategy :Wait ; :available true ; :p 0.10 ; :amount 5000.0 ; :cost 0.0 .
+:V2Sms a :Variant ; rdfs:label "Д-02 · SMS"@ru ; :concept :nV2Sms ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :debt :D02 ; :strategy :Sms ; :available true ; :p 0.08 ; :amount 5000.0 ; :cost 5.0 .
+:V2Call a :Variant ; rdfs:label "Д-02 · Звонок"@ru ; :concept :nV2Call ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :debt :D02 ; :strategy :Call ; :available true ; :p 0.30 ; :amount 5000.0 ; :cost 200.0 .
+:linkfeature a owl:ObjectProperty ; :maps :feature ; rdfs:label "имеет свойство"@ru ; rdfs:range owl:Thing .
+:linkpart a owl:ObjectProperty ; :maps :part ; rdfs:label "входит в"@ru ; rdfs:range owl:Thing .
+:linkperforms a owl:ObjectProperty ; :maps :performs ; rdfs:label "выполняет"@ru ; rdfs:range owl:Thing .
+:linkuses a owl:ObjectProperty ; :maps :uses ; rdfs:label "использует"@ru ; rdfs:range owl:Thing .
+:linkcreates a owl:ObjectProperty ; :maps :creates ; rdfs:label "создаёт"@ru ; rdfs:range owl:Thing .
+:linkautomates a owl:ObjectProperty ; :maps :automates ; rdfs:label "автоматизирует"@ru ; rdfs:range owl:Thing .
+:linkcauses a owl:ObjectProperty ; :maps :causes ; rdfs:label "вызывает"@ru ; rdfs:range owl:Thing .
+:linkbefore a owl:ObjectProperty ; :maps :before ; rdfs:label "предшествует"@ru ; rdfs:range owl:Thing .
+:linklimits a owl:ObjectProperty ; :maps :limits ; rdfs:label "ограничивает"@ru ; rdfs:range owl:Thing .
+:linkassesses a owl:ObjectProperty ; :maps :assesses ; rdfs:label "оценивает"@ru ; rdfs:range owl:Thing .
+:linkapplies a owl:ObjectProperty ; :maps :applies ; rdfs:label "применяет"@ru ; rdfs:range owl:Thing .
+:linkresult a owl:ObjectProperty ; :maps :result ; rdfs:label "даёт результат"@ru ; rdfs:range owl:Thing .
+:onAdded a owl:AnnotationProperty .
+:onRemoved a owl:AnnotationProperty .
+:ifNeeded a owl:AnnotationProperty .
+:inheritance a owl:AnnotationProperty .
+:currency a owl:DatatypeProperty ; rdfs:label "Валюта"@ru ; rdfs:domain :Record ; rdfs:range xsd:string ; :inheritance "S" ; :onRemoved "references" ; :onAdded "refresh" .
+:balance a owl:DatatypeProperty ; rdfs:label "Остаток"@ru ; rdfs:domain :Debt ; rdfs:range xsd:decimal ; :inheritance "R" ; :onRemoved "references" ; :onAdded "refresh" .
+:budget a owl:DatatypeProperty ; rdfs:label "Бюджет"@ru ; rdfs:domain :Debt ; rdfs:range xsd:decimal ; :inheritance "O" ; :onRemoved "references" ; :onAdded "refresh" .
+:baseline a owl:DatatypeProperty ; rdfs:label "Базовая стратегия"@ru ; rdfs:domain :Strategy ; rdfs:range xsd:boolean ; :inheritance "S" ; :onRemoved "references" ; :onAdded "refresh" .
+:destination a owl:ObjectProperty ; rdfs:label "Ветка рекомендации"@ru ; rdfs:domain :Strategy ; rdfs:range :Scene ; :inheritance "O" ; :onRemoved "references" ; :onAdded "refresh" .
+:days a owl:DatatypeProperty ; rdfs:label "Горизонт, дней"@ru ; rdfs:domain :Variant ; rdfs:range xsd:integer ; :inheritance "S" ; :onRemoved "references" ; :onAdded "refresh" .
+:debt a owl:ObjectProperty ; rdfs:label "Долг"@ru ; rdfs:domain :Variant ; rdfs:range :Debt ; :inheritance "U" ; :onRemoved "references" ; :onAdded "refresh" ; :networkRelation :assesses .
+:strategy a owl:ObjectProperty ; rdfs:label "Стратегия"@ru ; rdfs:domain :Variant ; rdfs:range :Strategy ; :inheritance "U" ; :onRemoved "references" ; :onAdded "refresh" ; :networkRelation :applies .
+:available a owl:DatatypeProperty ; rdfs:label "Канал доступен"@ru ; rdfs:domain :Variant ; rdfs:range xsd:boolean ; :inheritance "U" ; :onRemoved "references" ; :onAdded "refresh" .
+:p a owl:DatatypeProperty ; rdfs:label "Вероятность p"@ru ; rdfs:domain :Variant ; rdfs:range xsd:decimal ; :inheritance "R" ; :onRemoved "references" ; :onAdded "refresh" .
+:amount a owl:DatatypeProperty ; rdfs:label "Платёж R"@ru ; rdfs:domain :Variant ; rdfs:range xsd:decimal ; :inheritance "R" ; :onRemoved "references" ; :onAdded "refresh" .
+:cost a owl:DatatypeProperty ; rdfs:label "Затраты C"@ru ; rdfs:domain :Variant ; rdfs:range xsd:decimal ; :inheritance "R" ; :onRemoved "references" ; :onAdded "refresh" .
+:effect a owl:DatatypeProperty ; rdfs:label "Эффект E"@ru ; rdfs:domain :Variant ; rdfs:range xsd:decimal ; :inheritance "U" ; :onRemoved "references" ; :ifNeeded "expected" ; :depends :p, :amount, :cost .
+:exception a owl:DatatypeProperty ; rdfs:label "Нештатная ситуация"@ru ; rdfs:domain :Situation ; rdfs:range xsd:boolean ; :inheritance "U" ; :onRemoved "references" ; :onAdded "refresh" .
+:known a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Полная оценка"@ru .
+:missing a owl:DatatypeProperty ; :output true ; :forClass :Debt ; rdfs:range xsd:boolean ; rdfs:label "Есть пропуски"@ru .
+:open a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Канал открыт"@ru .
+:within a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "В пределах бюджета"@ru .
+:allowed a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Допустим"@ru .
+:blocked a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Канал закрыт"@ru .
+:expensive a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Превышение бюджета"@ru .
+:base a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Ожидание доступно"@ru .
+:anchor a owl:ObjectProperty ; :output true ; :forClass :Debt ; rdfs:range :Variant ; rdfs:label "База сравнения"@ru .
+:valid a owl:DatatypeProperty ; :output true ; :forClass :Debt ; rdfs:range xsd:boolean ; rdfs:label "Данные проверены"@ru .
+:candidate a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Активный кандидат"@ru .
+:gain a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Выгоднее ожидания"@ru .
+:beaten a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Уступает конкуренту"@ru .
+:best a owl:DatatypeProperty ; :output true ; :forClass :Variant ; rdfs:range xsd:boolean ; rdfs:label "Лучший активный"@ru .
+:winner a owl:ObjectProperty ; :output true ; :forClass :Debt ; rdfs:range :Variant ; rdfs:label "Рекомендованный вариант"@ru .
+:route a owl:ObjectProperty ; :output true ; :forClass :Debt ; rdfs:range :Scene ; rdfs:label "Решение"@ru .
+:review a owl:DatatypeProperty ; :output true ; :forClass :Debt ; rdfs:range xsd:boolean ; rdfs:label "Нужна проверка"@ru .
+:notice a owl:DatatypeProperty ; :output true ; :forClass :Debt ; rdfs:range xsd:boolean ; rdfs:label "Отметка специалисту"@ru .
+:firstScene a owl:ObjectProperty ; rdfs:range :Scene ; rdfs:label "Первая сцена"@ru .
+:nextScene a owl:ObjectProperty ; rdfs:range :Scene ; rdfs:label "Следующая сцена"@ru .
+:activity a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Действие"@ru .
+:requirement a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Предусловие"@ru .
+:outcome a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Результат"@ru .
+:current a owl:ObjectProperty ; rdfs:range :Scene ; rdfs:label "Текущая сцена"@ru .
+:case a owl:ObjectProperty ; rdfs:range :Debt ; rdfs:label "Выбранный долг"@ru .
+:procedure a owl:ObjectProperty ; rdfs:range :Scenario ; rdfs:label "Процедура"@ru .
+:branchSlot a owl:ObjectProperty ; rdfs:range rdfs:Resource ; rdfs:label "Условие перехода"@ru .
+
+:concept a owl:AnnotationProperty ; :onRemoved "references" ; :onAdded "refresh" .
+:indicator a owl:AnnotationProperty .
+:p :indicator :Chance .
+:amount :indicator :Amount .
+:cost :indicator :Cost .
+:effect :indicator :Effect .
+:balance :indicator :Balance .
+:budget :indicator :Budget .
+:days :indicator :Horizon .
+
+:Amount a owl:Class ; rdfs:label "Платёж при успехе"@ru ; :concept :nAmount ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Balance a owl:Class ; rdfs:label "Остаток"@ru ; :concept :nBalance ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Budget a owl:Class ; rdfs:label "Бюджет"@ru ; :concept :nBudget ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Chance a owl:Class ; rdfs:label "Вероятность успеха"@ru ; :concept :nChance ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Cost a owl:Class ; rdfs:label "Затраты"@ru ; :concept :nCost ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Effect a owl:Class ; rdfs:label "Ожидаемый эффект"@ru ; :concept :nEffect ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Goal a owl:Class ; rdfs:label "Рост чистого возврата"@ru ; :concept :nGoal ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Horizon a owl:Class ; rdfs:label "Горизонт"@ru ; :concept :nHorizon ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+:Profit a owl:Class ; rdfs:label "Преимущество"@ru ; :concept :nProfit ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" .
+
+# Слоты, которые заполняются при выполнении сцен
+:Choose a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Карточка долга"@ru .
+:Validate a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Проверка данных"@ru .
+:Eligible a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Допущенные варианты"@ru .
+:Score a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Расчёт эффекта"@ru .
+:Decide a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Итог сравнения"@ru .
+:Finish a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Итог запуска"@ru .
+:finished a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "Завершён"@ru .
+:history a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "Журнал шагов"@ru .
+:operation a owl:ObjectProperty ; rdfs:range owl:DatatypeProperty ; rdfs:label "Слот результата"@ru .
+:author a owl:AnnotationProperty ; rdfs:label "Автор изменения"@ru .
+:created a owl:AnnotationProperty ; rdfs:label "Дата создания"@ru .

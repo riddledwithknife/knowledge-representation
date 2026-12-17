@@ -1,0 +1,29 @@
+# Учебный черновик. Студенту проверить и адаптировать самостоятельно.
+@prefix : <urn:strategy:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+:Flow a :Scenario ; rdfs:label "Подбор стратегии на 30 дней"@ru ; :concept :nSelection ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :firstScene :Start .
+:Start a :Scene ; rdfs:label "1. Выбор долга"@ru ; :concept :nPick ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Открыт запуск" ; :activity "Получить долг из диалога" ; :outcome "Долг выбран" ; :operation :Choose ; :nextScene :Verify .
+:Verify a :Scene ; rdfs:label "2. Проверка данных"@ru ; :concept :nCheck ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Есть карточка" ; :activity "Проверить полноту и наличие базы" ; :outcome "Статус проверки" ; :operation :Validate ; :nextScene :Select, :Manual ; :branchSlot :review ; :ifTrue :Manual ; :otherwise :Select .
+:Select a :Scene ; rdfs:label "3. Отбор"@ru ; :concept :nFilter ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Данные проверены" ; :activity "Сопоставить затраты с бюджетом и проверить канал" ; :outcome "Допустимые варианты" ; :operation :Eligible ; :nextScene :Calc .
+:Calc a :Scene ; rdfs:label "4. Расчёт"@ru ; :concept :nCalculate ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Варианты отобраны" ; :activity "Запросить эффект для каждого варианта" ; :outcome "Эффекты за 30 дней" ; :operation :Score ; :nextScene :RankStep .
+:RankStep a :Scene ; rdfs:label "5. Сравнение"@ru ; :concept :nCompare ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Эффекты рассчитаны" ; :activity "Применить правила выбора" ; :outcome "Выбранная ветка" ; :operation :Decide ; :nextScene :Observe, :Message, :Voice, :Other, :Manual ; :branchSlot :route .
+:Observe a :Scene ; rdfs:label "6а. Ожидание"@ru ; :concept :nAdvise ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Выбрано ожидание" ; :activity "Сохранить наблюдение" ; :outcome "Рекомендация" ; :operation :Finish ; :recommendation true .
+:Message a :Scene ; rdfs:label "6б. SMS"@ru ; :concept :nAdvise ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Выбрано сообщение" ; :activity "Рекомендовать SMS" ; :outcome "Рекомендация" ; :operation :Finish ; :recommendation true .
+:Voice a :Scene ; rdfs:label "6в. Звонок"@ru ; :concept :nAdvise ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Выбран звонок" ; :activity "Предложить голосовой контакт" ; :outcome "Рекомендация" ; :operation :Finish ; :recommendation true .
+:Other a :Scene ; rdfs:label "6г. Иное действие"@ru ; :concept :nAdvise ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Выбрана новая стратегия" ; :activity "Показать выбранную стратегию" ; :outcome "Рекомендация" ; :operation :Finish ; :recommendation true .
+:Manual a :Scene ; rdfs:label "Вне плана · Проверка"@ru ; :concept :nAudit ;
+    :created "2026-12-17"^^xsd:date ; :author "Учебный пример" ; :requirement "Есть пропуски или нет решения" ; :activity "Передать случай контролёру" ; :outcome "Ручная проверка" ; :operation :Finish ; :exception true .
